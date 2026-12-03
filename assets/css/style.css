@@ -16,7 +16,7 @@
 /* base atau keseluruhan */
 html{
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 80px;
 }
 
 body{
@@ -123,14 +123,6 @@ a:hover{
     padding: 8px 14px; 
     border-radius: 100px;
 }
-.navbar .nav-link:hover { 
-    color: var(--biru); 
-}
-.navbar .nav-link.active { 
-    color: var(--biru); 
-    font-weight: 700; 
-    background: var(--putih); 
-}
 .nav-login { 
     color: var(--navy); 
     font-weight: 600; 
@@ -153,7 +145,7 @@ a:hover{
 
 .hero-title{
     font-weight: 800;
-    font-size: 34px;
+    font-size: 24px;
     line-height: 1.04;
     letter-spacing: -1px;
     text-align: center;
@@ -417,6 +409,25 @@ a:hover{
 }
 
 /* ---------- Destination cards ---------- */
+.rating {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .15);
+}
+.rating i { 
+    color: var(--emas);
+    font-size: 11px; 
+}
 .dest-card { background: var(--abu); border-radius: var(--radius-md); padding: 13px; height: 100%; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
 .dest-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(16,32,45,.1); }
 .dest-media { position: relative; border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 4 / 5; background: linear-gradient(160deg, #5db6e8, var(--biru-dark)); }
@@ -477,7 +488,58 @@ a:hover{
 .estimate strong { color: var(--biru); font-size: 20px; }
 .check-list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 11px; font-weight: 500; }
 .check-list i { color: var(--biru); margin-right: 8px; }
-#bookingResult .alert { border-radius: 14px; margin: 0; }
+/* FORMS INVOICE */
+.badge-status {
+  background-color: #e3f3ea;
+  color: #1c7a47;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+
+.ringkasan {
+  background-color: var(--abu);
+  border-left: 4px solid var(--emas);
+  padding: 16px;
+  border-radius: 10px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.invoice-number { margin-bottom: 8px; }
+
+.tabel-invoice td {
+  padding: 12px 0;
+  border-color: var(--warna-line);
+  color: var(--abu-tua);
+}
+
+
+.tabel-invoice td:last-child {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+
+.kotak-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--biru-tua);
+  color: #fff;
+  padding: 16px 20px;
+  border-radius: 12px;
+}
+
+
+.kotak-total strong {
+  font-size: 22px;
+  color: var(--emas);
+}
+
 
 /* ---------- Gallery ---------- */
 .gallery-grid {
@@ -537,7 +599,11 @@ a:hover{
 .footer-copy { text-align: center; color: var(--abu-tua); font-size: 13px; margin: 26px 0 0; }
 
 /* ---------- Modal detail paket ---------- */
-.pm-content { border: 0; border-radius: var(--radius-lg); overflow: hidden; }
+.pm-content { 
+    border: 0; 
+    border-radius: var(--radius-lg); 
+    overflow: hidden; 
+}
 .pm-media { position: relative; height: 100%; min-height: 280px; background: linear-gradient(160deg, #5db6e8, var(--biru-dark)); }
 .pm-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pm-info { position: relative; padding: 32px; }
@@ -572,3 +638,4 @@ a:hover{
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+

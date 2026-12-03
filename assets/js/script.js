@@ -392,9 +392,6 @@ document.addEventListener("DOMContentLoaded", () => {
       check(bkPeople, people >= 1 && people <= 20, "Isi 1–20 orang.")
     ];
 
-    const result = $("#bookingResult");
-    result.innerHTML = "";
-
     // Jika ada yang salah, berhenti di sini
     if (results.includes(false)) {
       showToast("Periksa kembali data yang masih salah.", "danger");
@@ -403,26 +400,39 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Semua valid → tampilkan ringkasan pemesanan (simulasi)
+    // Semua valid → tampilkan invoice pengajuan
     const pkg = PACKAGES[bkPackage.value];
-    const code = "JN-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+    const code = "Pesanan-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+    const formatDate = new Intl.DateTimeFormat("id-ID", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
 
-    const alertBox = document.createElement("div");
-    alertBox.className = "alert alert-success";
-    alertBox.setAttribute("role", "alert");
-    alertBox.innerHTML = '<i class="fa-solid fa-circle-check me-2"></i><strong>Pemesanan disimulasikan.</strong> ';
-    alertBox.appendChild(document.createTextNode(
-      `Kode ${code} – ${pkg.name}, ${people} orang, total ${rupiah(pkg.price * people)}. ` +
-      `Tim kami akan menghubungi ${email.value.trim()}.`
-    ));
-    result.appendChild(alertBox);
+    $("#outKode").textContent = code;
+    $("#outNama").textContent = name.value.trim();
+    $("#outPaket").textContent = pkg.name;
+    $("#outBerangkat").textContent = formatDate.format(new Date(`${date.value}T00:00:00`));
+    $("#outEmail").textContent = email.value.trim();
+    $("#outDurasi").textContent = pkg.duration;
+    $("#outPeserta").textContent = `${people} orang`;
+    $("#outHarga").textContent = `${rupiah(pkg.price)} / orang`;
+    $("#outTotal").textContent = rupiah(pkg.price * people);
+    $("#bookingFields").classList.add("d-none");
+    $("#bagianInvoice").classList.remove("d-none");
+    $("#bagianInvoice").scrollIntoView({ behavior: "smooth", block: "nearest" });
 
     showToast(`Permintaan pemesanan ${pkg.name} berhasil dikirim (simulasi).`, "success");
+  });
 
+  $("#tombolKembali").addEventListener("click", () => {
     bkForm.reset();
     clearState(bkForm);
     bkPeople.value = 2;
+    $("#bagianInvoice").classList.add("d-none");
+    $("#bookingFields").classList.remove("d-none");
     updateTotal();
+    scrollToId("booking");
   });
 
   /* ----- Submit form kontak ----- */
