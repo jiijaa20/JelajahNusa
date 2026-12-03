@@ -16,7 +16,7 @@
 /* base atau keseluruhan */
 html{
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 15px;
 }
 
 body{
@@ -115,6 +115,19 @@ a:hover{
 .navbar { 
     padding-top: 14px; 
     padding-bottom: 14px; 
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--biru);
+}
+.navbar .nav-link.active {
+    font-weight: 700;
+    background: var(--putih);
+}
+.nav-actions .btn.active {
+    background: var(--biru-tua);
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(10, 92, 143, .18);
 }
 .navbar .nav-link { 
     color: var(--navy); 

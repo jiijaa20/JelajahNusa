@@ -188,8 +188,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Bayangan navbar saat halaman di-scroll
   const header = $(".site-header");
-  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 10);
+  const navLinks = $$("#mainNav .nav-link, #mainNav .nav-actions a[href^='#']");
+  const updateActiveNav = () => {
+    const sections = [...new Set(navLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean))]
+      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+    const activationPoint = window.scrollY + header.offsetHeight + 1;
+    let activeSection = sections[0];
+
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top + window.scrollY <= activationPoint) {
+        activeSection = section;
+      }
+    });
+
+    navLinks.forEach((link) => {
+      const isActive = activeSection && link.getAttribute("href") === `#${activeSection.id}`;
+      link.classList.toggle("active", isActive);
+      if (isActive) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  const onScroll = () => {
+    header.classList.toggle("scrolled", window.scrollY > 10);
+    updateActiveNav();
+  };
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", updateActiveNav);
+  window.addEventListener("load", updateActiveNav, { once: true });
   onScroll();
 
   // Tutup menu mobile setelah link diklik
